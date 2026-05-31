@@ -1,0 +1,12 @@
+name = "bus-fyi-app"
+main = "src/index.mjs"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bus-fyi-db"
+database_id = "placeholder-replace-with-actual-id"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "placeholder-replace-with-actual-id"
