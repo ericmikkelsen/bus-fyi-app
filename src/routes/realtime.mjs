@@ -15,6 +15,17 @@ export async function handleGetArrivals(request, env) {
 		);
 	}
 
+	// Validate agency name to prevent path traversal
+	if (!/^[a-z0-9-]+$/.test(agency)) {
+		return new Response(
+			JSON.stringify({ error: `Invalid agency: ${agency}` }),
+			{
+				status: 400,
+				headers: { 'Content-Type': 'application/json' },
+			}
+		);
+	}
+
 	let adapter;
 	try {
 		adapter = await import(`../adapters/${agency}.mjs`);
