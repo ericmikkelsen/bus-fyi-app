@@ -1,0 +1,16 @@
+name = "bus-fyi-app"
+main = "src/index.mjs"
+compatibility_date = "2024-12-01"
+
+# Auth secret: configure via `wrangler secret put AUTH_SECRET`
+
+# Create the D1 database with `wrangler d1 create bus-fyi-db` and replace the ID below.
+[[d1_databases]]
+binding = "DB"
+database_name = "bus-fyi-db"
+database_id = "placeholder-replace-with-actual-id"
+
+# Create the KV namespace with `wrangler kv:namespace create RATE_LIMIT` and replace the ID below.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "placeholder-replace-with-actual-id"

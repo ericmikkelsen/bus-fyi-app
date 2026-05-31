@@ -1,16 +1,23 @@
 {
-	"name": "basic-project",
+	"name": "bus-fyi-app",
 	"version": "1.0.0",
-	"description": "Code repository starter template with conventional commits and automated versioning",
+	"description": "Cloudflare Workers app for bus.fyi — auth, payments, realtime proxy",
 	"private": true,
 	"scripts": {
 		"prepare": "husky",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy",
+		"db:migrate": "wrangler d1 execute bus-fyi-db --file=./schema.sql"
 	},
 	"lint-staged": {
 		"*.{js,jsx,ts,tsx,mjs,cjs,vue,svelte,astro,css,scss,sass,less,html,svg,json,yaml,yml,md}": "prettier --write"
 	},
+	"dependencies": {
+		"stripe": "^17.0.0"
+	},
 	"devDependencies": {
+		"wrangler": "^4.0.0",
 		"@commitlint/cli": "^20.5.2",
 		"@commitlint/config-conventional": "^20.5.0",
 		"@semantic-release/changelog": "^6.0.3",
